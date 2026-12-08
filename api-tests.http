@@ -1,13 +1,71 @@
-### ==========================================
-### HUELLAS DULCES - API DE PRODUCTOS
-### ==========================================
 
-### 1. Crear producto
-POST http://localhost:8080/api/v1/products
+### ==================================================
+### HUELLAS DULCES - API TEST
+### PRODUCCION - RENDER
+### ==================================================
+
+@baseUrl = https://huellas-dulces-backend.onrender.com
+@token = PEGA_AQUI_TU_ACCESS_TOKEN
+@productId = REEMPLAZA_POR_ID_DE_PRODUCTO_DE_PRUEBA
+
+### ==================================================
+### 1. AUTENTICACION
+### ==================================================
+
+### 1.1 Registrar usuario de prueba
+### Ejecutar una sola vez
+POST {{baseUrl}}/api/v1/auth/register
 Content-Type: application/json
+Accept: application/json
 
 {
-  "name": "Galletas de pollo",
+  "firstName": "Adrian",
+  "lastName": "Prueba",
+  "identificationNumber": "TEST20261209",
+  "email": "adrian.api2026@example.com",
+  "phone": "3001234567",
+  "address": "Calle de prueba 123",
+  "username": "adrian_api_2026",
+  "password": "PruebaHD2026!"
+}
+
+###
+
+### 1.2 Iniciar sesion
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "adrian_test_2026",
+  "password": "PruebaHD2026!"
+}
+
+###
+
+### ==================================================
+### 2. PERFIL DE USUARIO
+### ==================================================
+
+### 2.1 Consultar mi perfil
+GET {{baseUrl}}/api/v1/profile/me
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### ==================================================
+### 3. PRODUCTOS
+### ==================================================
+
+### 3.1 Crear producto de prueba
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Galletas de pollo - Prueba API",
   "description": "Snack natural de pollo para perros",
   "category": "Snacks",
   "price": 15000,
@@ -16,12 +74,14 @@ Content-Type: application/json
 
 ###
 
-### 2. Crear segundo producto
-POST http://localhost:8080/api/v1/products
+### 3.2 Crear segundo producto de prueba
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{token}}
 Content-Type: application/json
+Accept: application/json
 
 {
-  "name": "Hueso de carne",
+  "name": "Hueso de carne - Prueba API",
   "description": "Snack de carne para perros",
   "category": "Snacks",
   "price": 12000,
@@ -30,22 +90,26 @@ Content-Type: application/json
 
 ###
 
-### 3. Listar todos los productos
-GET http://localhost:8080/api/v1/products
+### 3.3 Listar todos los productos
+GET {{baseUrl}}/api/v1/products
+Accept: application/json
 
 ###
 
-### 4. Buscar producto por ID
-GET http://localhost:8080/api/v1/products/1
+### 3.4 Buscar producto por ID
+GET {{baseUrl}}/api/v1/products/{{productId}}
+Accept: application/json
 
 ###
 
-### 5. Actualizar producto
-PUT http://localhost:8080/api/v1/products/1
+### 3.5 Actualizar producto de prueba
+PUT {{baseUrl}}/api/v1/products/{{productId}}
+Authorization: Bearer {{token}}
 Content-Type: application/json
+Accept: application/json
 
 {
-  "name": "Galletas de pollo premium",
+  "name": "Galletas de pollo premium - Prueba API",
   "description": "Snack natural premium de pollo para perros",
   "category": "Snacks Premium",
   "price": 18000,
@@ -54,14 +118,17 @@ Content-Type: application/json
 
 ###
 
-### 6. Buscar producto inexistente
-GET http://localhost:8080/api/v1/products/999
+### 3.6 Buscar producto inexistente
+GET {{baseUrl}}/api/v1/products/999999
+Accept: application/json
 
 ###
 
-### 7. Intentar crear producto inválido
-POST http://localhost:8080/api/v1/products
+### 3.7 Intentar crear producto con datos invalidos
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{token}}
 Content-Type: application/json
+Accept: application/json
 
 {
   "name": "",
@@ -73,7 +140,44 @@ Content-Type: application/json
 
 ###
 
-### 8. Eliminar producto
-DELETE http://localhost:8080/api/v1/products/2
+### 3.8 Retirar unidades del inventario
+POST {{baseUrl}}/api/v1/products/{{productId}}/withdraw
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "quantity": 2
+}
+
+###
+
+### 3.9 Consultar categorias
+GET {{baseUrl}}/api/v1/products/categories
+Accept: application/json
+
+###
+
+### 3.10 Buscar productos por nombre
+GET {{baseUrl}}/api/v1/products/search?query=pollo
+Accept: application/json
+
+###
+
+### 3.11 Eliminar producto de prueba
+### Ejecutar solo con el ID de un producto creado para pruebas
+DELETE {{baseUrl}}/api/v1/products/{{productId}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### ==================================================
+### 4. CATALOGO EXTERNO
+### ==================================================
+
+### 4.1 Buscar productos en catalogo externo
+GET {{baseUrl}}/api/v1/external-catalog/search?query=dog
+Accept: application/json
 
 ###
