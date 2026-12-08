@@ -1,9 +1,74 @@
 ### ==========================================
-### HUELLAS DULCES - API DE PRODUCTOS
+### HUELLAS DULCES - API TEST
+### PRODUCCION - RENDER
 ### ==========================================
 
-### 1. Crear producto
-POST http://localhost:8080/api/v1/products
+@baseUrl = https://huellas-dulces-backend.onrender.com
+@token = PEGA_AQUI_TU_ACCESS_TOKEN
+
+### ==========================================
+### 1. AUTENTICACION
+### ==========================================
+
+### 1.1 Registrar usuario de prueba
+POST {{baseUrl}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Adrian",
+  "lastName": "Prueba",
+  "identificationNumber": "TEST20261209",
+  "email": "adrian.api2026@example.com",
+  "phone": "3001234567",
+  "address": "Calle de prueba 123",
+  "username": "adrian_api_2026",
+  "password": "PruebaHD2026!"
+}
+
+###
+
+### 1.2 Iniciar sesión
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "adrian_test_2026",
+  "password": "PruebaHD2026!"
+}
+
+###
+
+### ==========================================
+### 2. PERFIL DE USUARIO
+### ==========================================
+
+### 2.1 Consultar mi perfil
+GET {{baseUrl}}/api/v1/profile/me
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### 2.2 Actualizar mi perfil
+PUT {{baseUrl}}/api/v1/profile/me
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "displayName": "Adrian Prueba",
+  "phone": "3001234567",
+  "address": "Medellin, Colombia"
+}
+
+###
+
+### ==========================================
+### 3. PRODUCTOS
+### ==========================================
+
+### 3.1 Crear producto
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -16,8 +81,9 @@ Content-Type: application/json
 
 ###
 
-### 2. Crear segundo producto
-POST http://localhost:8080/api/v1/products
+### 3.2 Crear segundo producto
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -30,18 +96,21 @@ Content-Type: application/json
 
 ###
 
-### 3. Listar todos los productos
-GET http://localhost:8080/api/v1/products
+### 3.3 Listar todos los productos
+GET {{baseUrl}}/api/v1/products
+Accept: application/json
 
 ###
 
-### 4. Buscar producto por ID
-GET http://localhost:8080/api/v1/products/1
+### 3.4 Buscar producto por ID
+GET {{baseUrl}}/api/v1/products/1
+Accept: application/json
 
 ###
 
-### 5. Actualizar producto
-PUT http://localhost:8080/api/v1/products/1
+### 3.5 Actualizar producto
+PUT {{baseUrl}}/api/v1/products/1
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -54,13 +123,15 @@ Content-Type: application/json
 
 ###
 
-### 6. Buscar producto inexistente
-GET http://localhost:8080/api/v1/products/999
+### 3.6 Buscar producto inexistente
+GET {{baseUrl}}/api/v1/products/999999
+Accept: application/json
 
 ###
 
-### 7. Intentar crear producto inválido
-POST http://localhost:8080/api/v1/products
+### 3.7 Intentar crear producto inválido
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{token}}
 Content-Type: application/json
 
 {
@@ -73,7 +144,41 @@ Content-Type: application/json
 
 ###
 
-### 8. Eliminar producto
-DELETE http://localhost:8080/api/v1/products/2
+### 3.8 Retirar unidades del inventario
+POST {{baseUrl}}/api/v1/products/1/withdraw
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "quantity": 2
+}
+
+###
+
+### 3.9 Consultar categorías
+GET {{baseUrl}}/api/v1/products/categories
+Accept: application/json
+
+###
+
+### 3.10 Buscar productos
+GET {{baseUrl}}/api/v1/products/search?query=pollo
+Accept: application/json
+
+###
+
+### 3.11 Eliminar segundo producto
+DELETE {{baseUrl}}/api/v1/products/2
+Authorization: Bearer {{token}}
+
+###
+
+### ==========================================
+### 4. CATALOGO EXTERNO
+### ==========================================
+
+### 4.1 Buscar productos en catálogo externo
+GET {{baseUrl}}/api/v1/external-catalog/search?query=dog
+Accept: application/json
 
 ###
